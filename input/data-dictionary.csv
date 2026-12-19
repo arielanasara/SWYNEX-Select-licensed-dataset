@@ -1,0 +1,6 @@
+field,example,meaning_or_unit
+sample_id,SAMPLE-0001,Synthetic identifier; preserve as text
+gene_id,GENE-001,Synthetic identifier; preserve as text
+condition,comparison,Condition; fictional practice value
+raw_count,3707,Raw count; fictional practice value
+library_size,396066,Library size; fictional practice value

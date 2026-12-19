@@ -1,0 +1,8 @@
+source: input\practice-data.csv
+sha256: 9d2e5ee3c655d258f3e030ef04359aa374d06d8130924bfdba613a755d16c9b8
+rows: 160
+conditions: {'control': 85, 'comparison': 75}
+raw_count min/median/max: 45/2456.5/4928
+library_size min/median/max: 101710/322076.5/496988
+missing cells: 0
+duplicates: 0

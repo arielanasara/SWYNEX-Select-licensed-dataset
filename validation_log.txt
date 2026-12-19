@@ -1,0 +1,20 @@
+[PASS] T01 Normal input (original supplied file)
+   expected: 160 rows, 5 columns, 0 problems, 160 unique sample_id, 8 genes
+   observed: 160 rows, 5 columns, problems=[], unique ids=160, genes=8
+   evidence: SHA-256 9d2e5ee3c655d258f3e030ef04359aa374d06d8130924bfdba613a755d16c9b8; work/qc_report.txt
+[PASS] T02 Missing or empty input
+   expected: Empty file and header-only file rejected with a clear message; blank library_size flagged, not filled
+   observed: empty -> ['EMPTY_FILE: no content']; header-only -> ['NO_ROWS: header only']; blank cell -> ['MISSING_VALUE: 1 empty in library_size']
+   evidence: tests/SYNTHETIC_empty.csv, SYNTHETIC_header_only.csv, SYNTHETIC_missing_library.csv
+[PASS] T03 Constraint violation: negative raw_count
+   expected: Flagged NEGATIVE_COUNT (raw_count must be >= 0)
+   observed: ['NEGATIVE_COUNT: 1 row(s)']
+   evidence: tests/SYNTHETIC_negative_count.csv
+[PASS] T04 Constraint violation: duplicate sample_id
+   expected: Flagged DUPLICATE_SAMPLE_ID (ids must be unique)
+   observed: ["DUPLICATE_SAMPLE_ID: ['SAMPLE-0001']"]
+   evidence: tests/SYNTHETIC_duplicate_id.csv
+[PASS] T05 Provenance integrity and CPM spot check
+   expected: Input hash unchanged after run; SAMPLE-0001 CPM = 3707/396066*1e6 = 9359.55; working rows = input rows
+   observed: hash unchanged=True; working CPM=9359.55; rows 160/160
+   evidence: work/practice-data_working.csv row 1
